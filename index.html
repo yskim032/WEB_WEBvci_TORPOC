@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web VCI TOR & Port of Log XML Generator | Web VCI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="vfx-layer" class="vfx-layer"></div>
+    <div class="container">
+        <header>
+            <h1 class="title">Web VCI TOR & Port of Log XML Generator</h1>
+            <p class="subtitle">Web Version | 20260217 by The End : YS</p>
+        </header>
+
+        <!-- Top Action Buttons -->
+        <section class="action-buttons">
+            <button id="save-btn" class="btn-action btn-save">Save</button>
+            <button id="load-btn" class="btn-action btn-load">Load</button>
+            <button id="generate-xml-btn" class="btn-action btn-generate">Generate XML</button>
+            <button id="generate-partner-btn" class="btn-action btn-partner">Generate XML (Partner)</button>
+
+            <!-- VFX Controls -->
+            <div class="vfx-controls">
+                <button id="vfx-g" class="btn-vfx btn-vfx-g" title="Green Illumination">G</button>
+                <button id="vfx-p" class="btn-vfx btn-vfx-p" title="Pink Glow">P</button>
+                <button id="vfx-y" class="btn-vfx btn-vfx-y" title="Yellow Shine">Y</button>
+                <button id="vfx-r" class="btn-vfx btn-vfx-r" title="Rainbow Border">R</button>
+                <button id="vfx-e" class="btn-vfx btn-vfx-e" title="Electronic Flow">E</button>
+                <button id="vfx-a" class="btn-vfx btn-vfx-a" title="Aurora Liquid">A</button>
+            </div>
+        </section>
+
+        <!-- ========== 1. HEADER ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Header - Basic Information</h2>
+
+            <div class="content-grid">
+                <!-- Left Column: Basic Info -->
+                <div class="form-section">
+                    <h3>Basic Information</h3>
+                    <div class="form-group">
+                        <label>Vessel</label>
+                        <input type="text" id="vessel" placeholder="Enter vessel name">
+                    </div>
+                    <div class="form-group">
+                        <label>Voyage</label>
+                        <input type="text" id="voyage" placeholder="Enter voyage number">
+                    </div>
+                    <div class="form-group">
+                        <label>Port UN</label>
+                        <input type="text" id="portun" placeholder="e.g., KRPUS">
+                    </div>
+                </div>
+
+                <!-- Right Column: General Remark -->
+                <div class="form-section">
+                    <h3>General Remark</h3>
+                    <div class="form-group" style="height: calc(100% - 30px);">
+                        <textarea id="general-remark" style="height: 100%; min-height: 180px;"
+                            placeholder="Enter general remarks..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. ARRIVAL ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Arrival - Timeline & Details</h2>
+
+            <!-- Two Column Layout: Timeline Left, Details Right -->
+            <div class="content-grid">
+                <!-- Left Column: Timeline -->
+                <div class="form-section">
+                    <h3>Timeline</h3>
+
+                    <div class="form-group">
+                        <label>Arrival Bowthruster</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="bowtharr" value="arrival in order" checked> Arrival in
+                                order</label>
+                            <label><input type="radio" name="bowtharr" value="arrival out of order"> Arrival out of
+                                order</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Vessel Arrives At Pilot Station</label>
+                        <input type="text" id="arrpil-time" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                    </div>
+
+                    <div class="form-group highlight-yellow">
+                        <label>Docked [All Fast] At Terminal</label>
+                        <input type="text" id="docatter" class="datetime-input auto-calc" placeholder="YYYYMMDD HHMM">
+                        <span class="help-text">Auto-calculates mooring, pilots, tugs, gangway</span>
+                    </div>
+
+                    <div class="form-group highlight-yellow">
+                        <label>Sailed From Berth</label>
+                        <input type="text" id="vesundoc-arr" class="datetime-input auto-calc"
+                            placeholder="YYYYMMDD HHMM">
+                        <span class="help-text">Syncs with Departure tab</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lost Time Waiting For A Berth</label>
+                        <select id="arr-reaforanc">
+                            <option>Berth congestion - On window</option>
+                            <option>Less than 1 hour</option>
+                            <option>Berth Congestion - Off window</option>
+                            <option>Bunkering</option>
+                            <option>Harbour traffic</option>
+                            <option>Authorities</option>
+                            <option>Quarantine</option>
+                            <option>Arrived ahead of schedule</option>
+                            <option>To avoid additional pilotage costs</option>
+                            <option>To avoid additional towage costs</option>
+                            <option>To avoid additional terminal costs</option>
+                            <option>To avoid other port costs</option>
+                            <option>Vessel repairs</option>
+                            <option>Preferred berthing</option>
+                            <option>Waiting for Transhipment Cargo</option>
+                            <option>Navigation Restriction</option>
+                            <option>Public Holidays</option>
+                            <option>Balast/debalast</option>
+                            <option>Geneva instructions</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right Column: Draft, Pilots, Mooring -->
+                <div class="content-details-column">
+                    <div class="form-section">
+                        <h3>Draft</h3>
+                        <div class="form-group">
+                            <label>AFT</label>
+                            <input type="text" id="arr-draft-aft" placeholder="e.g., 11.45">
+                        </div>
+                        <div class="form-group">
+                            <label>FWD</label>
+                            <input type="text" id="arr-draft-fwd" placeholder="e.g., 10.80">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Pilots <span class="duration-display" id="arr-pilot-duration"></span></h3>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" id="arr-pilot-from" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" id="arr-pilot-to" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Mooring <span class="duration-display" id="arr-mooring-duration"></span></h3>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" id="arr-mooring-from" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" id="arr-mooring-to" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Towages Section - Horizontal Layout -->
+            <div class="form-section">
+                <h3>Towages</h3>
+                <button id="add-arr-tug-btn" class="btn-secondary">Add Tug</button>
+                <div id="arr-tugs-container" class="tugs-grid">
+                    <div class="tug-entry" data-tug-index="0">
+                        <h4>Tug 1 <span class="duration-display tug-duration"></span></h4>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" class="arr-tug-from datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" class="arr-tug-to datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Comment</label>
+                            <input type="text" class="arr-tug-comment">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3. OPERATIONS ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Operations - Gang Work & Split</h2>
+            <div class="form-section">
+                <h3>Gang Operation</h3>
+
+                <div class="content-grid">
+                    <div>
+                        <div class="form-group highlight-pink">
+                            <label>Operations Start</label>
+                            <input type="text" id="operations-start" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Gang Start</label>
+                            <input type="text" id="gang-start" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Gang Finish</label>
+                            <input type="text" id="gang-finish" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group highlight-pink">
+                            <label>Operations Finish</label>
+                            <input type="text" id="operations-finish" class="datetime-input"
+                                placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Docked Side To</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="docsidto" value="Port" checked> PTSD</label>
+                                <label><input type="radio" name="docsidto" value="Starboard"> STSD</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group highlight-yellow">
+                            <label>Docked [All Fast] @T</label>
+                            <input type="text" id="docatter-ops" class="datetime-input auto-calc"
+                                placeholder="YYYYMMDD HHMM">
+                            <span class="help-text">Syncs with Arrival tab</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Gangway Down</label>
+                            <input type="text" id="gangway-down" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Operations Com.</label>
+                            <input type="text" id="ope-com" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Operations Comp.</label>
+                            <input type="text" id="ope-comp" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Lashing Completed</label>
+                            <input type="text" id="las-comp" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Lashing Done By</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="lascompby" value="Terminal" checked> TERMINAL</label>
+                                <label><input type="radio" name="lascompby" value="Vessel Crew"> VESSEL</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Gang Split</h3>
+                <div class="gang-split-controls">
+                    <span id="total-moves" class="stat-label">Total Moves: 0</span>
+                    <span id="total-cranes" class="stat-label">Total Cranes: 0</span>
+                    <button id="calculate-gang-split-btn" class="btn-primary">Calculate Gang Split</button>
+                </div>
+                <div class="gang-split-grid">
+                    <div class="gang-split-header">
+                        <span>Crane</span>
+                        <span>Cntr</span>
+                    </div>
+                    <div id="gang-split-container" class="gang-split-inputs">
+                        <!-- Cranes 1-8 -->
+                        <div class="gang-split-row">
+                            <label>1</label><input type="text" id="crane-1" readonly>
+                            <label>2</label><input type="text" id="crane-2" readonly>
+                            <label>3</label><input type="text" id="crane-3" readonly>
+                            <label>4</label><input type="text" id="crane-4" readonly>
+                            <label>5</label><input type="text" id="crane-5" readonly>
+                            <label>6</label><input type="text" id="crane-6" readonly>
+                            <label>7</label><input type="text" id="crane-7" readonly>
+                            <label>8</label><input type="text" id="crane-8" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Gang Work</h3>
+                <button id="paste-gang-work-btn" class="btn-secondary">Paste Gang Work Data</button>
+                <div class="gang-work-table">
+                    <table id="gang-work-table">
+                        <thead>
+                            <tr>
+                                <th>Count</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gang-work-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+        </section>
+
+        <!-- ========== 4. DEPARTURE ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Departure - Timeline & Details</h2>
+
+            <!-- Two Column Layout: Timeline Left, Details Right -->
+            <div class="content-grid">
+                <!-- Left Column: Timeline -->
+                <div class="form-section">
+                    <h3>Timeline</h3>
+
+                    <div class="form-group">
+                        <label>Departure Bowthruster</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="bowthdep" value="departure in order" checked> Departure in
+                                order</label>
+                            <label><input type="radio" name="bowthdep" value="departure out of order"> Departure out of
+                                order</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lost Time Waiting To Sail</label>
+                        <select id="dep-reaforanc">
+                            <option>Authorities</option>
+                            <option>Less than 1 hour</option>
+                            <option>Berth congestion - On window</option>
+                            <option>Berth Congestion - Off window</option>
+                            <option>Bunkering</option>
+                            <option>Harbour traffic</option>
+                            <option>Quarantine</option>
+                            <option>Arrived ahead of schedule</option>
+                            <option>To avoid additional pilotage costs</option>
+                            <option>To avoid additional towage costs</option>
+                            <option>To avoid additional terminal costs</option>
+                            <option>To avoid other port costs</option>
+                            <option>Vessel repairs</option>
+                            <option>Preferred berthing</option>
+                            <option>Waiting for Transhipment Cargo</option>
+                            <option>Navigation Restriction</option>
+                            <option>Public Holidays</option>
+                            <option>Balast/debalast</option>
+                            <option>Geneva instructions</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group highlight-yellow">
+                        <label>Sailed From Berth</label>
+                        <input type="text" id="vesundoc-dep" class="datetime-input auto-calc"
+                            placeholder="YYYYMMDD HHMM">
+                        <span class="help-text">Auto-calculates unmooring, pilots, tugs</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Draft, Pilots, Mooring -->
+                <div class="content-details-column">
+                    <div class="form-section">
+                        <h3>Draft</h3>
+                        <div class="form-group">
+                            <label>AFT</label>
+                            <input type="text" id="dep-draft-aft" placeholder="e.g., 11.45">
+                        </div>
+                        <div class="form-group">
+                            <label>FWD</label>
+                            <input type="text" id="dep-draft-fwd" placeholder="e.g., 10.80">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Pilots <span class="duration-display" id="dep-pilot-duration"></span></h3>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" id="dep-pilot-from" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" id="dep-pilot-to" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Unmooring <span class="duration-display" id="dep-mooring-duration"></span></h3>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" id="dep-mooring-from" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" id="dep-mooring-to" class="datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Towages Section - Horizontal Layout -->
+            <div class="form-section">
+                <h3>Towages</h3>
+                <button id="add-dep-tug-btn" class="btn-secondary">Add Tug</button>
+                <div id="dep-tugs-container" class="tugs-grid">
+                    <div class="tug-entry" data-tug-index="0">
+                        <h4>Tug 1 <span class="duration-display tug-duration"></span></h4>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="text" class="dep-tug-from datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="text" class="dep-tug-to datetime-input" placeholder="YYYYMMDD HHMM">
+                        </div>
+                        <div class="form-group">
+                            <label>Comment</label>
+                            <input type="text" class="dep-tug-comment">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discharge Tab -->
+        <!-- ========== 5. DISCHARGE ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Discharge - Container Lines</h2>
+            <div class="form-section">
+                <div class="paste-controls">
+                    <button id="paste-discharge-btn" class="btn-paste">Paste Container Data</button>
+                    <span id="discharge-summary" class="summary-text">TOTAL: 0개</span>
+                </div>
+                <div class="container-table">
+                    <table id="discharge-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Operator</th>
+                                <th>Size</th>
+                                <th>F/E</th>
+                                <th>Number</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="discharge-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+        </section>
+
+        <!-- Load Tab -->
+        <!-- ========== 6. LOAD ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Load - Container Lines</h2>
+            <div class="form-section">
+                <div class="paste-controls">
+                    <button id="paste-load-btn" class="btn-paste">Paste Container Data</button>
+                    <span id="load-summary" class="summary-text">TOTAL: 0개</span>
+                </div>
+                <div class="container-table">
+                    <table id="load-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Operator</th>
+                                <th>Size</th>
+                                <th>F/E</th>
+                                <th>Number</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="load-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+        </section>
+
+        <!-- Shifting Tab -->
+        <!-- ========== 7. SHIFTING ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Shifting - Lid & Container Moves</h2>
+            <div class="form-section">
+                <h3>Lid Moves</h3>
+                <div class="content-grid">
+                    <div class="form-group">
+                        <label>On</label>
+                        <input type="text" id="lid-on" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Off</label>
+                        <input type="text" id="lid-off" placeholder="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Container Shifting</h3>
+                <button id="add-shifting-btn" class="btn-secondary">Add Shifting Line</button>
+                <div class="shifting-table">
+                    <table id="shifting-table">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>#</th>
+                                <th>F/E</th>
+                                <th>OOG</th>
+                                <th>RF</th>
+                                <th>IMO</th>
+                                <th>Reason</th>
+                                <th>Not MSC A/C</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shifting-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminal Efficiency Tab -->
+        <!-- ========== 8. TERMINAL EFFICIENCY ========== -->
+        <section class="content-section">
+            <h2 class="section-title">Terminal Efficiency</h2>
+            <div class="form-section">
+                <button id="paste-te-btn" class="btn-paste">Paste Terminal Efficiency Data</button>
+                <div id="te-fields-container" class="te-fields">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+    </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/excelParser.js"></script>
+    <script src="js/timeCalculator.js"></script>
+    <script src="js/gangCalculator.js"></script>
+    <script src="js/xmlGenerator.js"></script>
+    <script src="js/dataStorage.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/lashingUI.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
