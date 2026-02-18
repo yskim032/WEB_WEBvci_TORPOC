@@ -67,6 +67,28 @@
             </div>
         </section>
 
+
+        <!-- ========== NEW: TUG MAPPING ========== -->
+        <section class="content-section" id="tug-mapping-section">
+            <h2 class="section-title">PILOT, TUG IMPORT & MAPPING - (None XML Part, Just Reference Part)</h2>
+            <div class="form-section">
+                <div class="paste-controls">
+                    <button id="paste-tug-info-btn-header" class="btn-secondary">Paste Tug Info</button>
+                    <button id="paste-pilot-info-btn" class="btn-secondary" style="margin-left: 10px;">Paste Pilot
+                        Info</button>
+                    <span class="help-text" style="margin-left: 10px;">Paste clipboard data from tug/pilot service
+                        websites</span>
+                </div>
+                <div id="tug-summary-row" class="summary-row" style="margin-top: 20px;">
+                    <!-- Tug cards go here -->
+                </div>
+                <div class="summary-separator"></div>
+                <div id="pilot-summary-row" class="summary-row" style="margin-top: 10px;">
+                    <!-- Pilot cards go here -->
+                </div>
+            </div>
+        </section>
+
         <!-- ========== 2. ARRIVAL ========== -->
         <section class="content-section">
             <h2 class="section-title">Arrival - Timeline & Details</h2>
@@ -272,20 +294,30 @@
                     <button id="calculate-gang-split-btn" class="btn-primary">Calculate Gang Split</button>
                 </div>
                 <div class="gang-split-grid">
-                    <div class="gang-split-header">
-                        <span>Crane</span>
-                        <span>Cntr</span>
-                    </div>
                     <div id="gang-split-container" class="gang-split-inputs">
                         <!-- Cranes 1-8 -->
-                        <div class="gang-split-row">
+                        <div class="gang-item">
                             <label>1</label><input type="text" id="crane-1" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>2</label><input type="text" id="crane-2" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>3</label><input type="text" id="crane-3" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>4</label><input type="text" id="crane-4" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>5</label><input type="text" id="crane-5" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>6</label><input type="text" id="crane-6" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>7</label><input type="text" id="crane-7" readonly>
+                        </div>
+                        <div class="gang-item">
                             <label>8</label><input type="text" id="crane-8" readonly>
                         </div>
                     </div>
@@ -437,7 +469,7 @@
             <div class="form-section">
                 <div class="paste-controls">
                     <button id="paste-discharge-btn" class="btn-paste">Paste Container Data</button>
-                    <span id="discharge-summary" class="summary-text">TOTAL: 0개</span>
+                    <span id="discharge-summary" class="summary-text">TOTAL : 0 Cntrs</span>
                 </div>
                 <div class="container-table">
                     <table id="discharge-table">
@@ -465,7 +497,7 @@
             <div class="form-section">
                 <div class="paste-controls">
                     <button id="paste-load-btn" class="btn-paste">Paste Container Data</button>
-                    <span id="load-summary" class="summary-text">TOTAL: 0개</span>
+                    <span id="load-summary" class="summary-text">TOTAL : 0 Cntrs</span>
                 </div>
                 <div class="container-table">
                     <table id="load-table">

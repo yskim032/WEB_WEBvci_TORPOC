@@ -225,7 +225,7 @@ function updateContainerSummary(tabType) {
 
     const summaryElement = document.getElementById(`${tabType}-summary`);
     if (summaryElement) {
-        summaryElement.textContent = `TOTAL: ${total}개`;
+        summaryElement.textContent = `TOTAL : ${total} Cntrs`;
     }
 }
 

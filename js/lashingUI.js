@@ -119,10 +119,10 @@ const LashingUI = (() => {
 
         // Also update the summary text in the respective tabs if they exist (legacy support)
         const dischargeSummary = document.getElementById('discharge-summary');
-        if (dischargeSummary) dischargeSummary.textContent = `TOTAL: ${disCount}개`;
+        if (dischargeSummary) dischargeSummary.textContent = `TOTAL : ${disCount} Cntrs`;
 
         const loadSummary = document.getElementById('load-summary');
-        if (loadSummary) loadSummary.textContent = `TOTAL: ${lodCount}개`;
+        if (loadSummary) loadSummary.textContent = `TOTAL : ${lodCount} Cntrs`;
     }
 
     /**

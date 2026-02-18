@@ -4,6 +4,7 @@
     --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
     --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
     --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
     --dark-bg: #1a1a2e;
     --card-bg: #16213e;
     --text-primary: #ffffff;
@@ -77,38 +78,33 @@ header {
     flex-wrap: wrap;
 }
 
-.btn-action {
+.btn-action,
+.btn-save,
+.btn-load,
+.btn-generate,
+.btn-partner {
+    background: var(--gold-gradient);
+    color: #1a1a2e;
     padding: 8px 16px;
     border: none;
     border-radius: 6px;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: var(--transition);
-    box-shadow: var(--shadow-md);
-    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
-.btn-save {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-}
-
-.btn-load {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-}
-
-.btn-generate {
-    background: var(--primary-gradient);
-}
-
-.btn-partner {
-    background: var(--secondary-gradient);
-}
-
-.btn-action:hover {
+.btn-action:hover,
+.btn-save:hover,
+.btn-load:hover,
+.btn-generate:hover,
+.btn-partner:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 5px rgba(255, 255, 255, 0.3);
+    filter: brightness(1.1);
 }
+
 
 .btn-action:active {
     transform: translateY(0);
@@ -189,7 +185,9 @@ header {
 .form-group input[type="text"],
 .form-group input[type="number"],
 .form-group textarea,
-.form-group select {
+.form-group select,
+.te-field-row input,
+.te-field-row textarea {
     width: 100%;
     padding: 6px 10px;
     background: rgba(255, 255, 255, 0.05);
@@ -202,7 +200,9 @@ header {
 
 .form-group input:focus,
 .form-group textarea:focus,
-.form-group select:focus {
+.form-group select:focus,
+.te-field-row input:focus,
+.te-field-row textarea:focus {
     outline: none;
     border-color: #667eea;
     background: rgba(255, 255, 255, 0.08);
@@ -298,33 +298,29 @@ header {
     margin-bottom: 6px;
 }
 
-.btn-primary {
-    background: var(--primary-gradient);
-    color: white;
-    box-shadow: var(--shadow-md);
-}
-
-.btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--text-primary);
-    border: 2px solid var(--border-color);
-}
-
+.btn-primary,
+.btn-secondary,
 .btn-paste {
-    background: var(--success-gradient);
-    color: white;
-    box-shadow: var(--shadow-md);
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: var(--gold-gradient);
+    color: #1a1a2e;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 .btn-primary:hover,
+.btn-secondary:hover,
 .btn-paste:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: #667eea;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 5px rgba(255, 255, 255, 0.3);
+    filter: brightness(1.1);
 }
 
 /* Gang Split */
@@ -364,20 +360,34 @@ header {
 .gang-split-inputs {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 30px;
+}
+
+.gang-item {
+    display: flex;
+    align-items: center;
     gap: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: var(--transition);
 }
 
-.gang-split-row {
-    display: contents;
+.gang-item:hover {
+    border-color: rgba(102, 126, 234, 0.3);
+    background: rgba(255, 255, 255, 0.05);
 }
 
-.gang-split-row label {
+.gang-item label {
     color: var(--text-secondary);
-    font-weight: 600;
-    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 15px;
 }
 
-.gang-split-row input {
+.gang-item input {
+    width: 100%;
     padding: 5px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
@@ -431,19 +441,21 @@ tbody select option {
 
 .btn-delete {
     padding: 3px 8px;
-    background: rgba(245, 87, 108, 0.2);
-    color: #f5576c;
-    border: 1px solid #f5576c;
+    background: var(--gold-gradient);
+    color: #1a1a2e;
+    border: none;
     border-radius: 3px;
     cursor: pointer;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     transition: var(--transition);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .btn-delete:hover {
-    background: #f5576c;
-    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    filter: brightness(1.1);
 }
 
 /* Tug Entries */
@@ -467,18 +479,21 @@ tbody select option {
     top: 10px;
     right: 10px;
     padding: 4px 10px;
-    background: rgba(245, 87, 108, 0.2);
-    color: #f5576c;
-    border: 1px solid #f5576c;
+    background: var(--gold-gradient);
+    color: #1a1a2e;
+    border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
+    transition: var(--transition);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .btn-remove-tug:hover {
-    background: #f5576c;
-    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    filter: brightness(1.1);
 }
 
 /* Container Tables */
@@ -504,11 +519,107 @@ tbody select option {
     overflow-x: auto;
 }
 
-/* Terminal Efficiency Fields */
-.te-fields {
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.summary-separator {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+    margin: 15px 0 5px 0;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+}
+
+/* Card Styling (Tug & Pilot Unified) */
+.tug-summary-card,
+.pilot-summary-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #667eea;
+    /* Arrival Blue */
+    padding: 10px 15px;
+    border-radius: 6px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
+    min-width: 200px;
+    flex: 0 1 auto;
+}
+
+.tug-summary-card.departure,
+.pilot-summary-card.departure {
+    border-left-color: #f5576c;
+    /* Departure Red */
+}
+
+/* Warning Glow Effect (Animated Neon Green) */
+.tug-summary-card.has-warning {
+    border-color: #00ff00 !important;
+    animation: neonGreenGlowPulse 1.5s infinite alternate;
+}
+
+@keyframes neonGreenGlowPulse {
+    from {
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.3), inset 0 0 5px rgba(0, 255, 0, 0.1);
+        border-color: rgba(0, 255, 0, 0.5) !important;
+    }
+
+    to {
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.9), inset 0 0 12px rgba(0, 255, 0, 0.4);
+        border-color: #00ff00 !important;
+    }
+}
+
+.tug-summary-card .type-badge,
+.pilot-summary-card .type-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #667eea;
+}
+
+.tug-summary-card.departure .type-badge,
+.pilot-summary-card.departure .type-badge {
+    color: #f5576c;
+}
+
+/* Unified Typography for Data (HP, Duration, Draft) */
+.tug-summary-card .hp-label,
+.pilot-summary-card .duration-label,
+.pilot-summary-card .draft-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffd700;
+}
+
+.pilot-summary-card .time-label,
+.tug-summary-card .time-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+    /* White for contrast */
+}
+
+.tug-summary-card .company-label {
+    font-size: 0.8rem;
+    color: #ffd700;
+    font-weight: 600;
+}
+
+.tug-warning-badge {
+    background: #00ff00;
+    /* Match neon green theme */
+    color: #000;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 5px;
+    vertical-align: middle;
+    text-transform: uppercase;
 }
 
 .te-field-row {
@@ -516,6 +627,8 @@ tbody select option {
     grid-template-columns: 1fr 2fr;
     gap: 10px;
     align-items: center;
+    margin-bottom: 12px;
+    /* Consistent vertical spacing */
 }
 
 .te-field-row label {
@@ -602,7 +715,8 @@ tbody select option {
     }
 
     .gang-split-inputs {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
     }
 }
 
