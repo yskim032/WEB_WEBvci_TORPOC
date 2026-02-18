@@ -603,6 +603,13 @@ tbody select option {
     /* White for contrast */
 }
 
+.label-dim {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-right: 2px;
+}
+
 .tug-summary-card .company-label {
     font-size: 0.8rem;
     color: #ffd700;

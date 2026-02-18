@@ -372,7 +372,7 @@ function formatDateTimeForSummary(rawStr) {
     const match = clean.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
     if (!match) return rawStr;
     const [_, y, m, d, hh, mm] = match;
-    return `${hh}:${mm} ${d}/${m}/${y}`;
+    return `${hh}:${mm} ${d}-${m}-${y}`;
 }
 
 function displayTugSummary(arrTugs, depTugs) {
@@ -414,7 +414,7 @@ function displayTugSummary(arrTugs, depTugs) {
             <span class="type-badge">${tug.type} ${warningHtml}</span>
             <div class="hp-label">${tug.hp} HP${durationText}</div>
             <div class="time-label">
-                FROM: ${fromDisp}<br>TO: ${toDisp}
+                <span class="label-dim">FROM:</span> ${fromDisp}<br><span class="label-dim">TO:</span> ${toDisp}
             </div>
             <div class="company-label">${tug.providerEn}</div>
         `;
@@ -534,7 +534,7 @@ function displayPilotSummary(arr, dep) {
             <span class="type-badge">${rec.type}</span>
             <div class="duration-label">${durationText ? durationText.replace(' - ', '') : '-'}</div>
             <div class="time-label">
-                FROM: ${fromDisp}<br>TO: ${toDisp}
+                <span class="label-dim">FROM:</span> ${fromDisp}<br><span class="label-dim">TO:</span> ${toDisp}
             </div>
             <div class="draft-label">Draft: ${rec.draft}</div>
         `;
